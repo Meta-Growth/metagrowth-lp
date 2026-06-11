@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Maturidade Comercial | Meta Growth</title>
+<meta name="description" content="Descubra em 3 minutos o que está travando o crescimento comercial da sua empresa. Diagnóstico gratuito com relatório personalizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --navy:#0B1F33;
+  --navy-2:#122B45;
+  --blue:#2B7DB5;
+  --blue-bright:#3D9BD9;
+  --cyan:#4FC3E8;
+  --ink:#15212E;
+  --gray:#5A6B7C;
+  --gray-light:#EEF3F7;
+  --line:#E1E9F0;
+  --white:#FFFFFF;
+  --radius:12px;
+  --shadow:0 8px 32px rgba(11,31,51,.10);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.18}
+img{max-width:100%;display:block}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- reveal on scroll ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- header ---------- */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{
+  max-width:1080px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.header img{height:34px}
+.header .mini-cta{
+  font-size:14px;font-weight:600;color:var(--white);
+  background:var(--blue);padding:10px 22px;border-radius:8px;
+  text-decoration:none;transition:background .2s;
+}
+.header .mini-cta:hover{background:var(--navy)}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 480px at 85% -10%,rgba(61,155,217,.25),transparent 60%),
+    radial-gradient(700px 420px at -10% 110%,rgba(79,195,232,.14),transparent 55%),
+    var(--navy);
+  color:var(--white);
+  padding:84px 0 96px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr;gap:56px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;letter-spacing:.4px;
+  color:var(--cyan);
+  border:1px solid rgba(79,195,232,.4);
+  background:rgba(79,195,232,.08);
+  padding:7px 16px;border-radius:24px;margin-bottom:26px;
+}
+.hero-badge .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--cyan);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(79,195,232,.5)}
+  70%{box-shadow:0 0 0 8px rgba(79,195,232,0)}
+  100%{box-shadow:0 0 0 0 rgba(79,195,232,0)}
+}
+.hero h1{
+  font-size:clamp(32px,5vw,50px);
+  font-weight:800;
+  margin-bottom:20px;
+  letter-spacing:-.5px;
+}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero .sub{
+  font-size:clamp(16px,2vw,19px);
+  color:rgba(255,255,255,.78);
+  max-width:560px;
+  margin-bottom:36px;
+}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--blue-bright);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  font-size:17px;font-weight:600;
+  padding:18px 38px;border-radius:10px;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:transform .15s,box-shadow .2s,background .2s;
+  box-shadow:0 6px 24px rgba(61,155,217,.35);
+}
+.cta:hover{background:var(--cyan);color:var(--navy);transform:translateY(-2px)}
+.cta svg{transition:transform .2s}
+.cta:hover svg{transform:translateX(4px)}
+.hero .micro{
+  display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;
+  font-size:13.5px;color:rgba(255,255,255,.6);
+}
+.hero .micro span{display:inline-flex;align-items:center;gap:6px}
+.hero .micro svg{flex-shrink:0}
+
+/* score card mock */
+.score-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  padding:30px 28px;
+  max-width:420px;
+  backdrop-filter:blur(4px);
+}
+.score-card .label{
+  font-size:12px;font-weight:600;letter-spacing:1.2px;
+  text-transform:uppercase;color:rgba(255,255,255,.55);
+  margin-bottom:18px;
+}
+.gauge-row{display:flex;align-items:center;gap:24px;margin-bottom:24px}
+.gauge{position:relative;width:110px;height:110px;flex-shrink:0}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-size:28px;font-weight:700;color:var(--white);
+}
+.gauge-info .faixa{
+  font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--cyan);
+}
+.gauge-info p{font-size:13.5px;color:rgba(255,255,255,.65);margin-top:4px}
+.bars .bar-item{margin-bottom:13px}
+.bars .bar-top{
+  display:flex;justify-content:space-between;
+  font-size:12.5px;color:rgba(255,255,255,.7);margin-bottom:5px;
+}
+.bars .track{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.bars .fill{
+  height:100%;border-radius:3px;
+  background:linear-gradient(90deg,var(--blue-bright),var(--cyan));
+  width:0;transition:width 1.1s cubic-bezier(.2,.7,.3,1);
+}
+
+/* ---------- pain section ---------- */
+.pain{padding:88px 0}
+.eyebrow{
+  font-size:12.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:14px;
+}
+.pain h2,.areas h2,.steps h2,.faq h2{
+  font-size:clamp(26px,3.4vw,36px);font-weight:700;color:var(--navy);
+  max-width:640px;margin-bottom:18px;letter-spacing:-.3px;
+}
+.pain .lead{font-size:17px;color:var(--gray);max-width:620px;margin-bottom:44px}
+.pain-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.pain-item{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--gray-light);
+  border-radius:var(--radius);
+  padding:22px 24px;
+}
+.pain-item svg{flex-shrink:0;margin-top:3px}
+.pain-item p{font-size:15.5px;color:var(--ink)}
+.pain-item strong{font-weight:600}
+
+/* ---------- areas / 5 pilares ---------- */
+.areas{background:var(--navy);color:var(--white);padding:88px 0}
+.areas .eyebrow{color:var(--cyan)}
+.areas h2{color:var(--white)}
+.areas .lead{font-size:17px;color:rgba(255,255,255,.7);max-width:600px;margin-bottom:48px}
+.areas-grid{
+  display:grid;grid-template-columns:1fr;gap:14px;
+  counter-reset:area;
+}
+.area-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius);
+  padding:26px 26px 24px;
+  position:relative;
+  transition:border-color .25s,background .25s,transform .25s;
+}
+.area-card:hover{
+  border-color:rgba(79,195,232,.5);
+  background:rgba(79,195,232,.06);
+  transform:translateY(-3px);
+}
+.area-card::before{
+  counter-increment:area;
+  content:"0" counter(area);
+  font-family:'Sora',sans-serif;
+  font-size:13px;font-weight:700;color:var(--cyan);
+  display:block;margin-bottom:12px;letter-spacing:1px;
+}
+.area-card h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.area-card p{font-size:14.5px;color:rgba(255,255,255,.65)}
+
+/* ---------- steps ---------- */
+.steps{padding:88px 0}
+.steps .lead{font-size:17px;color:var(--gray);max-width:600px;margin-bottom:52px}
+.steps-grid{display:grid;grid-template-columns:1fr;gap:0}
+.step{
+  display:flex;gap:22px;padding-bottom:40px;position:relative;
+}
+.step:last-child{padding-bottom:0}
+.step::before{
+  content:"";position:absolute;left:23px;top:52px;bottom:6px;width:2px;
+  background:var(--line);
+}
+.step:last-child::before{display:none}
+.step-n{
+  flex-shrink:0;width:48px;height:48px;border-radius:12px;
+  background:var(--blue);color:var(--white);
+  font-family:'Sora',sans-serif;font-size:18px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(43,125,181,.3);
+}
+.step-tx h3{font-size:19px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.step-tx p{font-size:15.5px;color:var(--gray);max-width:520px}
+.step-tx .tag{
+  display:inline-block;margin-top:10px;
+  font-size:12.5px;font-weight:600;color:var(--blue);
+  background:rgba(43,125,181,.08);
+  padding:4px 12px;border-radius:14px;
+}
+
+/* ---------- authority strip ---------- */
+.authority{
+  background:var(--gray-light);
+  padding:64px 0;
+}
+.auth-grid{
+  display:grid;grid-template-columns:1fr;gap:28px;text-align:center;
+}
+.auth-item .big{
+  font-family:'Sora',sans-serif;
+  font-size:clamp(34px,4.5vw,46px);font-weight:800;color:var(--navy);
+  line-height:1;
+}
+.auth-item .big span{color:var(--blue)}
+.auth-item p{font-size:14.5px;color:var(--gray);margin-top:8px;max-width:240px;margin-left:auto;margin-right:auto}
+
+/* ---------- faq ---------- */
+.faq{padding:88px 0;max-width:760px;margin:0 auto}
+.faq h2{margin-bottom:40px}
+.faq details{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  margin-bottom:12px;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.faq details[open]{border-color:var(--blue)}
+.faq summary{
+  cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 24px;
+  font-weight:600;font-size:16px;color:var(--navy);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{transition:transform .25s;flex-shrink:0}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .faq-body{padding:0 24px 20px;font-size:15px;color:var(--gray)}
+
+/* ---------- final cta ---------- */
+.final{
+  background:
+    radial-gradient(700px 380px at 50% -20%,rgba(61,155,217,.3),transparent 60%),
+    var(--navy);
+  color:var(--white);
+  text-align:center;
+  padding:96px 24px;
+}
+.final h2{
+  font-size:clamp(28px,4vw,40px);font-weight:800;
+  max-width:680px;margin:0 auto 16px;letter-spacing:-.4px;
+}
+.final p{
+  font-size:17px;color:rgba(255,255,255,.72);
+  max-width:520px;margin:0 auto 36px;
+}
+.final .micro{font-size:13px;color:rgba(255,255,255,.5);margin-top:18px}
+
+/* ---------- footer ---------- */
+.footer{padding:36px 24px;text-align:center;background:#081726}
+.footer p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.9}
+.footer a{color:var(--cyan);text-decoration:none}
+
+/* ---------- sticky mobile cta ---------- */
+.sticky-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:60;
+  background:var(--white);
+  border-top:1px solid var(--line);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  transform:translateY(110%);
+  transition:transform .35s ease;
+  box-shadow:0 -6px 24px rgba(11,31,51,.12);
+}
+.sticky-cta.show{transform:none}
+.sticky-cta a{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--blue);color:var(--white);
+  font-size:16px;font-weight:600;
+  padding:15px;border-radius:10px;text-decoration:none;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width:880px){
+  .hero-grid{grid-template-columns:1.15fr .85fr}
+  .pain-grid{grid-template-columns:1fr 1fr}
+  .areas-grid{grid-template-columns:repeat(3,1fr)}
+  .area-card:nth-child(4),.area-card:nth-child(5){grid-column:span 1}
+  .auth-grid{grid-template-columns:repeat(4,1fr)}
+  .sticky-cta{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-in">
+    <img src="logo_metagrowth.jpeg" alt="Meta Growth">
+    <a href="#" class="mini-cta js-tally">Fazer diagnóstico</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-badge"><span class="dot"></span>DIAGNÓSTICO GRATUITO · 3 MINUTOS</div>
+      <h1>Sua empresa vende.<br>Mas está <em>pronta para escalar?</em></h1>
+      <p class="sub">Avalie a maturidade comercial do seu negócio em 5 pilares e receba um relatório personalizado com os gargalos que estão segurando seu crescimento — e o que fazer com cada um.</p>
+      <a href="#" class="cta js-tally">
+        Iniciar meu diagnóstico
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <div class="micro">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4FC3E8" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>100% gratuito</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4FC3E8" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Relatório no seu email</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4FC3E8" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Dados protegidos · LGPD</span>
+      </div>
+    </div>
+
+    <div class="score-card rv">
+      <div class="label">Exemplo de resultado</div>
+      <div class="gauge-row">
+        <div class="gauge">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9"/>
+            <circle id="gaugeArc" cx="55" cy="55" r="48" fill="none" stroke="#4FC3E8" stroke-width="9" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/>
+          </svg>
+          <div class="num"><span id="gaugeNum">0</span></div>
+        </div>
+        <div class="gauge-info">
+          <div class="faixa">Em Estruturação</div>
+          <p>Sua operação tem base, mas perde receita por falta de processo.</p>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bar-item"><div class="bar-top"><span>Estratégia</span><span>70</span></div><div class="track"><div class="fill" data-w="70"></div></div></div>
+        <div class="bar-item"><div class="bar-top"><span>Funil de vendas</span><span>45</span></div><div class="track"><div class="fill" data-w="45"></div></div></div>
+        <div class="bar-item"><div class="bar-top"><span>Geração de demanda</span><span>35</span></div><div class="track"><div class="fill" data-w="35"></div></div></div>
+        <div class="bar-item"><div class="bar-top"><span>Time comercial</span><span>60</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+        <div class="bar-item"><div class="bar-top"><span>Gestão e tecnologia</span><span>50</span></div><div class="track"><div class="fill" data-w="50"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="wrap">
+    <div class="eyebrow rv">Você se reconhece?</div>
+    <h2 class="rv">Crescer no improviso funciona — até parar de funcionar</h2>
+    <p class="lead rv">A maioria das empresas B2B não tem um problema de esforço. Tem um problema de estrutura. Os sinais aparecem assim:</p>
+    <div class="pain-grid">
+      <div class="pain-item rv">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <p><strong>O faturamento oscila</strong> todo mês e ninguém sabe explicar exatamente por quê.</p>
+      </div>
+      <div class="pain-item rv">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <p><strong>As vendas dependem de indicação</strong> — quando ela seca, o caixa sente.</p>
+      </div>
+      <div class="pain-item rv">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <p><strong>Cada vendedor vende do seu jeito</strong>, e o resultado depende de talento individual, não de processo.</p>
+      </div>
+      <div class="pain-item rv">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <p><strong>Você sente que deixa dinheiro na mesa</strong>, mas não sabe onde está o vazamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 AREAS -->
+<section class="areas">
+  <div class="wrap">
+    <div class="eyebrow rv">O diagnóstico</div>
+    <h2 class="rv">Um raio-X da sua operação comercial em 5 pilares</h2>
+    <p class="lead rv">14 perguntas estratégicas geram um score de 0 a 100 e revelam exatamente em qual pilar está o seu gargalo.</p>
+    <div class="areas-grid">
+      <div class="area-card rv">
+        <h3>Estratégia</h3>
+        <p>Metas, planejamento e clareza sobre o número que precisa ser batido.</p>
+      </div>
+      <div class="area-card rv">
+        <h3>Funil de vendas</h3>
+        <p>Processo comercial, etapas definidas e controle das oportunidades.</p>
+      </div>
+      <div class="area-card rv">
+        <h3>Geração de demanda</h3>
+        <p>Canais de aquisição previsíveis e mensuráveis — sem depender só de indicação.</p>
+      </div>
+      <div class="area-card rv">
+        <h3>Time comercial</h3>
+        <p>Rotina, metas individuais, treinamento e ritmo de execução.</p>
+      </div>
+      <div class="area-card rv">
+        <h3>Gestão e tecnologia</h3>
+        <p>Indicadores, CRM e automação trabalhando a favor da operação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <div class="wrap">
+    <div class="eyebrow rv">Como funciona</div>
+    <h2 class="rv">Do diagnóstico ao plano de ação em 3 passos</h2>
+    <p class="lead rv">Sem reunião de venda disfarçada. Você recebe valor real antes de qualquer conversa.</p>
+    <div class="steps-grid">
+      <div class="step rv">
+        <div class="step-n">1</div>
+        <div class="step-tx">
+          <h3>Responda 14 perguntas</h3>
+          <p>Sobre estratégia, funil, demanda, time e gestão. Direto do celular, uma pergunta por vez.</p>
+          <span class="tag">⏱ 3 minutos</span>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">2</div>
+        <div class="step-tx">
+          <h3>Receba seu relatório personalizado</h3>
+          <p>Score geral, score por pilar e recomendações específicas para o seu cenário — não é PDF genérico.</p>
+          <span class="tag">📩 Direto no seu email</span>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">3</div>
+        <div class="step-tx">
+          <h3>Sessão estratégica gratuita</h3>
+          <p>Se fizer sentido pra você, agende 30 minutos com um especialista para transformar o diagnóstico em plano de ação.</p>
+          <span class="tag">🎯 Agenda limitada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORITY STRIP -->
+<section class="authority">
+  <div class="wrap auth-grid">
+    <div class="auth-item rv">
+      <div class="big">5</div>
+      <p>pilares avaliados na sua operação comercial</p>
+    </div>
+    <div class="auth-item rv">
+      <div class="big">14</div>
+      <p>perguntas estratégicas, zero enrolação</p>
+    </div>
+    <div class="auth-item rv">
+      <div class="big">3<span>min</span></div>
+      <p>é o tempo médio para concluir o diagnóstico</p>
+    </div>
+    <div class="auth-item rv">
+      <div class="big">0<span>,00</span></div>
+      <p>é o que você paga. Relatório completo, gratuito</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq wrap">
+  <div class="eyebrow rv">Perguntas frequentes</div>
+  <h2 class="rv">O que você precisa saber</h2>
+
+  <details class="rv">
+    <summary>O diagnóstico é mesmo gratuito?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="faq-body">Sim, 100%. Você responde as perguntas e recebe o relatório completo no seu email, sem custo e sem compromisso. A sessão estratégica de 30 minutos também é gratuita e opcional.</div>
+  </details>
+
+  <details class="rv">
+    <summary>Para que tipo de empresa serve?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="faq-body">Para empresas B2B que já vendem e querem estruturar a operação comercial para crescer de forma previsível — especialmente negócios que ainda dependem de indicação ou do talento individual de vendedores.</div>
+  </details>
+
+  <details class="rv">
+    <summary>O que vem no relatório?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="faq-body">Seu score geral de maturidade comercial (0 a 100), o score em cada um dos 5 pilares, a identificação dos seus principais gargalos e recomendações práticas baseadas nas suas respostas.</div>
+  </details>
+
+  <details class="rv">
+    <summary>Meus dados estão seguros?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B7DB5" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="faq-body">Sim. Seus dados são usados exclusivamente para gerar o diagnóstico e enviar o relatório, conforme a LGPD. Você pode solicitar a exclusão a qualquer momento.</div>
+  </details>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <h2 class="rv">Em 3 minutos você descobre o que meses de tentativa e erro não mostraram</h2>
+  <p class="rv">Responda agora e receba seu diagnóstico personalizado ainda hoje.</p>
+  <a href="#" class="cta js-tally rv">
+    Fazer meu diagnóstico gratuito
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <div class="micro rv">Gratuito · Sem cartão · Sem compromisso</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 Meta Growth · Todos os direitos reservados<br>
+  Seus dados estão protegidos conforme a <a href="#" id="privacyLink">Política de Privacidade</a> (LGPD)</p>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="#" class="js-tally">Fazer meu diagnóstico gratuito
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  /* ===== 1. UTM capture → Tally links ===== */
+  var TALLY_URL='https://tally.so/r/aQzMMy';
+  var p=new URLSearchParams(location.search);
+  var utm=new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){
+    var v=p.get(k); if(v)utm.set(k,v);
+  });
+  var link=TALLY_URL+(utm.toString()?'?'+utm.toString():'');
+  document.querySelectorAll('.js-tally').forEach(function(a){a.href=link});
+
+  /* ===== 2. Reveal on scroll ===== */
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced&&'IntersectionObserver'in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+  }
+
+  /* ===== 3. Animated gauge + bars (hero) ===== */
+  function animateScore(){
+    var arc=document.getElementById('gaugeArc');
+    var num=document.getElementById('gaugeNum');
+    if(!arc||!num)return;
+    var target=52, C=301.6;
+    if(reduced){
+      num.textContent=target;
+      arc.style.strokeDashoffset=C-(C*target/100);
+    }else{
+      arc.style.transition='stroke-dashoffset 1.4s cubic-bezier(.2,.7,.3,1)';
+      requestAnimationFrame(function(){
+        arc.style.strokeDashoffset=C-(C*target/100);
+      });
+      var t0=null;
+      function step(ts){
+        if(!t0)t0=ts;
+        var k=Math.min((ts-t0)/1400,1);
+        num.textContent=Math.round(target*(1-Math.pow(1-k,3)));
+        if(k<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    document.querySelectorAll('.bars .fill').forEach(function(f){
+      var w=f.getAttribute('data-w');
+      if(reduced){f.style.width=w+'%'}
+      else{setTimeout(function(){f.style.width=w+'%'},250)}
+    });
+  }
+  var sc=document.querySelector('.score-card');
+  if(sc&&'IntersectionObserver'in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){animateScore();io2.disconnect()}
+      });
+    },{threshold:.4});
+    io2.observe(sc);
+  }else{animateScore()}
+
+  /* ===== 4. Sticky mobile CTA after hero ===== */
+  var sticky=document.getElementById('stickyCta');
+  var hero=document.querySelector('.hero');
+  if(sticky&&hero&&'IntersectionObserver'in window){
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        sticky.classList.toggle('show',!e.isIntersecting);
+      });
+    },{threshold:0});
+    io3.observe(hero);
+  }
+})();
+</script>
+
+</body>
+</html>
